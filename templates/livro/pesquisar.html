@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block titulo %}Encontrar Livro{% endblock %}
+
+{% block css_paginas %}
+
+<style>
+
+    form {
+        margin-top: 25px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 6px;
+        color: #663D1E;
+        font-weight: bold;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    form button {
+        background-color: #E68A35;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    form button:hover {
+        background-color: #C96D20;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: white;
+    }
+
+    th {
+        background-color: #E68A35;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #FFF1E2;
+    }
+
+    table a {
+        color: #D97820;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    table a:hover {
+        color: #663D1E;
+    }
+    
+</style>
+
+{% endblock %}
+
+{% block conteudo %}
+
+    <h2>Pesquisar livro</h2>
+
+<form method="GET">
+
+    <input type="text" name="nome" placeholder="Digite o nome do livro">
+
+    <button type="submit">Pesquisar</button>
+
+</form>
+
+<table>
+
+    <table border="1" cellpadding="10">
+        
+        <tr>
+
+            <th>ISBN</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Editora</th>
+            <th>Ano de publicação</th>
+            <th>Idioma</th>
+            <th>Gênero/Categoria</th>   
+
+        </tr>
+
+        <tr>
+
+            {% for livro in livro %}
+            <td>{{livro.isbn}}</td>
+            <td>{{livro.titulo}}</td>
+            <td>{{livro.autor}}</td>
+            <td>{{livro.editora}}</td>
+            <td>{{livro.ano}}</td>
+            <td>{{livro.idioma}}</td>
+            <td>{{livro.genero}}</td>
+            <td>
+                <a href="{% url 'editar_livro' livro.id %}">Editar</a>
+            </td>
+
+        </tr>
+
+        {% empty %}
+        
+        <tr>
+
+            <td colspan="4">Nenhum livro encontrado</td>
+
+        </tr>
+
+        {% endfor %}
+
+</table>
+
+{% endblock %}

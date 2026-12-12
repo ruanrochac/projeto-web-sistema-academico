@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema Acadêmico{% endblock %}</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FFF8F0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #E68A35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #F5C58B;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #663D1E;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        main {
+            background-color: white;
+            margin: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            min-height: 300px;
+        }
+
+        h2 {
+            color: #D97820;
+        }
+
+        footer {
+            background-color: #E68A35;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+
+    </style>
+
+    {% block css_paginas %}
+
+    {% endblock %}
+    
+</head>
+<body>
+    <header>
+        <div>
+        <h3>Sistema Acadêmico</h3>
+        <p>Gerenciamento de Alunos e Professores</p>
+        </div>
+    </header>
+    <nav>
+        <h3>Menu Principal</h3>
+        <a href="/">Início</a>
+
+
+        <h4>Alunos</h4>
+        <a href="/aluno/cadastrar/">Cadastrar</a>
+        <a href="/aluno/pesquisar/">Pesquisar</a>
+
+        <h4>Matrículas</h4>
+        <a href="/matricula/cadastrar/">Cadastrar</a>
+        <a href="/matricula/pesquisar/">Pesquisar</a>
+
+        <h4>Professores</h4>
+        <a href="/professor/cadastrar/">Cadastrar</a>
+        <a href="/professor/pesquisar/">Pesquisar</a>
+
+        <h4>Disciplinas</h4>
+        <a href="/disciplina/cadastrar/">Cadastrar</a>
+        <a href="/disciplina/pesquisar">Pesquisar</a>
+
+        <h4>Livros</h4>
+        <a href="/livro/cadastrar/">Cadastrar</a>
+        <a href="/livro/pesquisar/">Pesquisar</a>
+    </nav>
+
+    <main>
+        {% block conteudo %}
+        <h2>Bem-vindo ao Sistema Acadêmico</h2>
+        <p>Selecione uma opção no menu de navegação.</p>
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Sistema Acadêmico</p>
+    </footer>
+</body>
+</html>

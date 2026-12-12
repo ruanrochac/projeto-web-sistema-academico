@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar disciplina{% endblock %}
+
+{% block css_paginas %}
+
+<style>
+
+    form {
+        margin-top: 25px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 6px;
+        color: #663D1E;
+        font-weight: bold;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    form button {
+        background-color: #E68A35;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    form button:hover {
+        background-color: #C96D20;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: white;
+    }
+
+    th {
+        background-color: #E68A35;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #FFF1E2;
+    }
+
+    table a {
+        color: #D97820;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    table a:hover {
+        color: #663D1E;
+    }
+    
+</style>
+
+{% endblock %}
+
+{% block conteudo %}
+
+<h2>Pesquisar Disciplina</h2>
+
+<form method="GET">
+
+    <input type="text" name="nome" placeholder="Digite o nome da disciplina>
+
+    <button type="submit">Pesquisar</button>
+
+</form>
+
+<table>
+
+    <table border="1" cellpadding="10">
+        
+        <tr>
+
+            <th>Nome</th>
+            <th>Professor</th>
+            <th>Codigo</th>
+            <th>Carga Horaria</th>
+            <th>Periodo</th>
+            <th>Tipo</th>
+
+ 
+        </tr>
+
+        <tr>
+            {% for disciplina in disciplina %}
+
+            <td>{{disciplina.nome}}</td>
+            <td>{{disciplina.professor.nome}}</td>
+            <td>{{disciplina.codigo}}</td>
+            <td>{{disciplina.carga_horaria}}</td>
+            <td>{{disciplina.periodo}}</td>
+            <td>{{disciplina.tipo}}</td>
+            <td>
+                <a href="{% url 'editar_disciplina' disciplina.id %}">Editar</a>
+            </td>
+
+        </tr>
+
+        {% empty %}
+        
+        <tr>
+
+            <td colspan="4">Nenhuma disciplina encontrada</td>
+
+        </tr>
+
+        {% endfor %}
+
+</table>
+    
+{% endblock %}

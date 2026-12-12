@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir livro{% endblock %}
+{% block conteudo %}
+
+<h2>Confimar exclusão</h2>
+      
+    <ul>
+            
+    <li>ISBN: {{livro.isbn}}</li>
+    <li>Título: {{livro.titulo}}</li>
+    <li>Autor(a): {{livro.autor}}</li>
+    <li>Editor(a): {{livro.editora}}</li>
+    <li>Ano de publicação: {{livro.ano}}</li>
+    <li>Idioma: {{livro.idioma}}</li>
+    <li>Gênero/Categoria: {{livro.genero}}</li>
+
+    </ul>
+
+    <p>Deseja realmente excluir?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Excluir</button>
+        <a href="{% url 'pesquisar_aluno' %}"> Cancelar </a>
+
+    </form>
+    
+{% endblock %}

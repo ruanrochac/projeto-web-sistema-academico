@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Página Inicial{% endblock %}
+{% block conteudo %}
+
+<h2>Confimar exclusão</h2>
+
+    <ul>
+            
+    <li>{{professor.id}}</li>
+    <li>{{professor.nome}}</li>
+    <li>{{professor.idade}}</li>
+    <li>{{professor.email}}</li>
+    <li>{{professor.telefone}}</li>
+    <li>{{professor.endereco}}</li>
+    <li>{{professor.especializacao}}</li>
+
+    </ul>
+
+    <p>Deseja realmente excluir?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Excluir</button>
+        <a href="{% url 'pesquisar_professor' %}"> Cancelar </a>
+
+    </form>
+    
+{% endblock %}

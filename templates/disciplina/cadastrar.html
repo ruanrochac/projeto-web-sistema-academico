@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cadastro de Disciplina{% endblock %}
+
+{% block css_paginas %}
+
+<style>
+
+    form {
+        margin-top: 25px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 6px;
+        color: #663D1E;
+        font-weight: bold;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    form button {
+        background-color: #E68A35;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    form button:hover {
+        background-color: #C96D20;
+    }
+    
+</style>
+
+{% endblock %}
+
+
+{% block conteudo %}
+    <h2>Cadastrar Disciplina</h2>
+    
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Professor:</label>
+
+        <select name="professor_id" required>
+
+            <option value="">Selecione um professor</option>
+            {% for professor in professor %}
+                <option value="{{ professor.id }}">
+                    {{ professor.nome }}
+                </option>
+            {% endfor %}
+
+        </select>
+        <br><br>
+
+        <label>Nome da disciplina:</label>
+        <input type="text" name="nome" required>
+
+        <br><br>
+
+        <label>Código::</label>
+        <input type="number" name="codigo" required>
+
+        <br><br>
+
+        <label>Carga Horaria:</label>
+        <input type="text" name="carga_horaria" required>
+
+        <br><br>
+
+        <label>Periodo:</label>
+        <input type="text" name="periodo" required>
+        <br><br>
+
+        <label>Tipo:</label>
+        <select name="tipo">
+            <option value="Obrigatória">Obrigatória</option>
+            <option value="Optativa">Optativa</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Confirmar</button>
+
+    </form>
+{% endblock %}
