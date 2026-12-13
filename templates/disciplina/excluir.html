@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block titulo %}Página Inicial{% endblock %}
+{% block conteudo %}
+
+{% block css_paginas %}
+
+<style>
+
+    form {
+        margin-top: 25px;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 6px;
+        color: #663D1E;
+        font-weight: bold;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    form button {
+        background-color: #E68A35;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    form button:hover {
+        background-color: #C96D20;
+    }  
+    
+</style>
+
+{% endblock %}
+
+<h2>Confimar exclusão</h2>
+
+    <ul>
+            
+    <li>Professor: {{disciplina.professor.nome}}</li>
+    <li>Nome da disciplina: {{disciplina.nome}}</li>
+    <li>Código: {{disciplina.codigo}}</li>
+    <li>Carga Horaria: {{disciplina.carga_horaria}}</li>
+    <li>Periodo: {{disciplina.periodo}}</li>
+    <li>Tipo:</li>
+
+    </ul>
+
+    <p>Deseja realmente excluir?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Excluir</button>
+        <a href="{% url 'pesquisar_disciplina' %}"> Cancelar </a>
+
+    </form>
+    
+{% endblock %}
